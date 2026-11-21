@@ -1,12 +1,19 @@
+# Moi truong Python
 **/.venv/
 **/venv/
 **/__pycache__/
 *.pyc
 *.pyo
+
+# Mo hinh CNN
 **/model/*.h5
 **/model/*.keras
+
+# Thong tin rieng tu
 .env
 .env.*
 !.env.example
+
+# File tam
 *.log
 .azad/
