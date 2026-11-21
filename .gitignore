@@ -1,0 +1,12 @@
+**/.venv/
+**/venv/
+**/__pycache__/
+*.pyc
+*.pyo
+**/model/*.h5
+**/model/*.keras
+.env
+.env.*
+!.env.example
+*.log
+.azad/
