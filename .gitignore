@@ -6,7 +6,8 @@
 *.pyo
 
 # Mo hinh CNN
-**/model/*.h5
+# Cho phep upload model.h5 bang Git LFS
+!**/model/model.h5
 **/model/*.keras
 
 # Thong tin rieng tu
