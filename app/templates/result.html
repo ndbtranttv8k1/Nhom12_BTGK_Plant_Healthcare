@@ -2,39 +2,53 @@
 <html lang="vi">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Kết quả nhận diện bệnh trên lá cây</title>
   <link rel="stylesheet" href="{{ url_for('static', filename='common.css') }}">
   <link rel="stylesheet" href="{{ url_for('static', filename='result.css') }}">
 </head>
 <body>
-  <div class="stage" id="stage">
+  <main class="glass" id="card">
 
     <h1 class="title">Nhận diện loại bệnh trên lá cây</h1>
 
-    <p class="photo-label">Ảnh đã tải lên</p>
-
-
-    <div class="photo{% if image_url %} has-image{% endif %}" id="photo">
-      <img id="photo-img" alt="Ảnh đã tải lên" {% if image_url %}src="{{ image_url }}"{% endif %}>
+    <p class="photo-label" id="photo-label">Ảnh đã tải lên</p>
+    <div class="photo" id="photo">
+      <img id="photo-img" alt="Ảnh đã tải lên">
     </div>
 
-    <h2 class="subtitle">Nhận diện loại bệnh trên lá cây</h2>
-<div class="info">
-<p class="info-label">Top 3 kết quả dự đoán:</p>
-{% for p in top3 %}
-{% set name = p.name | replace('___', ' – ') | replace('_', ' ') | trim %}
-<p class="info-name">{{ loop.index }}. {{ name }} — {{ '%.1f' | format(p.confidence) }}%</p>
-{% endfor %}
-</div>
+    <p class="plant-line" id="plant-line">Loại cây: <b id="plant"></b></p>
 
-    <a class="btn btn-light btn-back" href="/"><span>← Thử ảnh khác</span></a>
+    <section class="block" id="top3-block">
+      <h2 class="subtitle">Top 3 kết quả dự đoán</h2>
+      <div class="warn" id="warn" role="alert" hidden></div>
+      <ol class="top3" id="top3"></ol>
+      <p class="note" id="score-note" hidden></p>
+    </section>
+
+    <section class="block" id="ref-block" hidden>
+      <h2 class="subtitle">Ảnh bệnh tham khảo</h2>
+      <div class="ref-grid" id="ref-grid"></div>
+    </section>
+
+    <section class="block" id="sym-block" hidden>
+      <h2 class="subtitle">Triệu chứng</h2>
+      <div class="text-block" id="symptoms"></div>
+    </section>
+
+    <section class="block" id="care-block" hidden>
+      <h2 class="subtitle">Hướng chăm sóc</h2>
+      <div class="text-block" id="care"></div>
+    </section>
+
+    <p class="msg" id="msg" role="alert"></p>
+
+    <a class="btn btn-light btn-back" id="back" href="/"><span>← Thử ảnh khác</span></a>
 
     <div class="cater" id="cater">
       <img src="{{ url_for('static', filename='images/cater.png') }}" alt="">
     </div>
-
-  </div>
+  </main>
 
   <script src="{{ url_for('static', filename='common.js') }}"></script>
   <script src="{{ url_for('static', filename='result.js') }}"></script>

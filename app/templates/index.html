@@ -2,35 +2,42 @@
 <html lang="vi">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Nhận diện loại bệnh trên lá cây</title>
   <link rel="stylesheet" href="{{ url_for('static', filename='common.css') }}">
   <link rel="stylesheet" href="{{ url_for('static', filename='index.css') }}">
 </head>
 <body>
-  <div class="stage" id="stage">
+  <main class="glass" id="card">
 
     <h1 class="title">Nhận diện loại bệnh trên lá cây</h1>
 
-    <form action="/predict" method="POST" enctype="multipart/form-data">
+    <label class="btn btn-light btn-choose">
+  <span>Chọn tệp</span>
+  <input type="file" id="file" accept="image/*">
+</label>
 
-      <div class="btn btn-light btn-choose">
-        <span>Chọn tệp</span>
-        <input type="file" name="file" id="file" accept="image/*" required>
+    <p class="file-name" id="file-name">Chưa có tệp nào được chọn</p>
+
+    <div class="reveal" id="reveal">
+      <div class="reveal-clip">
+        <div class="reveal-body">
+          <img id="preview" class="preview-img" alt="Ảnh đã chọn" hidden>
+          <p class="status" id="status"></p>
+        </div>
       </div>
+    </div>
 
-      <p class="file-name" id="file-name">Chưa có tệp nào được chọn</p>
+    <button type="button" class="btn btn-dark btn-analyze" id="analyze">
+      <span>Phân tích</span>
+    </button>
 
-      <button type="submit" class="btn btn-dark btn-analyze">
-        <span>Phân tích</span>
-      </button>
-    </form>
+    <p class="msg" id="msg" role="alert"></p>
 
     <div class="cater" id="cater">
       <img src="{{ url_for('static', filename='images/cater.png') }}" alt="">
     </div>
-
-  </div>
+  </main>
 
   <script src="{{ url_for('static', filename='common.js') }}"></script>
   <script src="{{ url_for('static', filename='index.js') }}"></script>
