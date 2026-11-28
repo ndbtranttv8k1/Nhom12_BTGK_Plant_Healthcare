@@ -1,28 +1,4 @@
 """Xu ly anh la cay va du doan Top 3 bang mo hinh CNN da huan luyen.
-
-Cau truc du kien:
-    image_processor.py
-    model/model.h5              (hoac dat duong dan khac bang bien moi truong PLANT_MODEL_PATH)
-    model/class_indices.json
-    model/model_meta.json       (tuy chon nhung NEN co - xem phan "Kiem tra phien ban model")
-
-Kiem tra phien ban model
-------------------------
-Hai model khac nhau cung ten 'model.h5' va cung 38 dau ra nen rat de dat nham.
-De tranh, hay tao file model_meta.json chua ma SHA-256 cua model dang dung:
-
-    python image_processor.py --write-meta "plant_cnn_bn" "v2"
-
-Tu do tro di, neu file model.h5 bi doi sang file khac, backend se bao loi ngay
-thay vi am tham chay bang model sai. Xem model dang chay: GET /api/model-info.
-
-Tien xu ly theo tung model
---------------------------
-Moi model can chuan hoa anh khac nhau, dung sai se lam giam do chinh xac mot cach am tham:
-    "div255"   : pixel / 255            (CNN tu xay: model cu va model.h5 hien tai)
-    "minus1_1" : pixel / 127.5 - 1      (MobileNetV2 transfer learning: model_1.h5)
-Gia tri nay duoc luu trong model_meta.json (truong "preprocess"). Neu thieu, backend
-doan theo kien truc model (co MobileNetV2 -> minus1_1) va ghi canh bao vao log.
 """
 
 import hashlib
@@ -50,10 +26,6 @@ META_PATH = MODEL_PATH.with_name("model_meta.json")
 IMAGE_SIZE = (224, 224)
 PREPROCESS_MODES = ("div255", "minus1_1")
 
-
-# --------------------------------------------------------------------------- #
-# Nhan lop
-# --------------------------------------------------------------------------- #
 @lru_cache(maxsize=1)
 def load_class_names():
     if not LABELS_PATH.is_file():
@@ -65,10 +37,6 @@ def load_class_names():
     labels = [class_indices[str(i)] for i in range(len(class_indices))]
     return labels
 
-
-# --------------------------------------------------------------------------- #
-# Kiem tra phien ban model (khong can TensorFlow)
-# --------------------------------------------------------------------------- #
 @lru_cache(maxsize=4)
 def _sha256_cached(path, size, mtime):
     """Tinh SHA-256 mot lan cho moi (file, kich thuoc, thoi gian sua)."""
@@ -221,10 +189,6 @@ def write_model_meta(name=None, version=None, preprocess=None):
     get_preprocess_mode.cache_clear()
     return meta
 
-
-# --------------------------------------------------------------------------- #
-# Nap model
-# --------------------------------------------------------------------------- #
 @lru_cache(maxsize=1)
 def load_model():
     if not MODEL_PATH.is_file():
@@ -264,10 +228,6 @@ def load_model():
     )
     return model
 
-
-# --------------------------------------------------------------------------- #
-# Tien xu ly + du doan
-# --------------------------------------------------------------------------- #
 def preprocess_image(image):
     # Resize 224x224 roi chuan hoa theo dung cach luc huan luyen (xem get_preprocess_mode).
     image = ImageOps.exif_transpose(image).convert("RGB")
