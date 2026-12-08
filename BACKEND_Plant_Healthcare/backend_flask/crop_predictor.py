@@ -11,7 +11,7 @@ import os
 
 import numpy as np
 
-MIN_TOP_RAW_SCORE = float(os.environ.get("PLANT_MIN_CONFIDENCE", "60"))
+MIN_TOP_RAW_SCORE = float(os.environ.get("PLANT_MIN_CONFIDENCE", "80"))
 
 AMBIGUOUS_MARGIN = 20.0
 
